@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Client Submissions - Two Column PDF</title>
+<style>
+    body { font-family: Arial; font-size: 12px; margin: 20px; }
+    h2 { text-align: center; margin-bottom: 20px; }
+
+    .container { display: flex; flex-wrap: wrap; justify-content: space-between; }
+
+    .card {
+        width: 48%; /* two cards per row */
+        border: 1px solid #000;
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+
+    .card h4 { margin: 0 0 5px 0; font-size: 14px; }
+    .card p { margin: 2px 0; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h2>Client Submissions - Everlight Photography</h2>
+
+<div class="container">
+{% for client in clients %}
+    <div class="card">
+        <h4>{{ client.name }} (ID: {{ client.id }})</h4>
+        <p><strong>Email:</strong> {{ client.email }} | <strong>Phone:</strong> {{ client.phone }}</p>
+        <p><strong>Address:</strong> {{ client.address }}</p>
+        <p><strong>Event:</strong> {{ client.event }} | <strong>Subject:</strong> {{ client.subject }}</p>
+        <p><strong>Message:</strong> {{ client.message }}</p>
+        <p><small>Submitted At: {{ client.created_at }}</small></p>
+    </div>
+{% else %}
+    <p>No clients found.</p>
+{% endfor %}
+</div>
+
+</body>
+</html>
